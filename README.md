@@ -1,5 +1,3 @@
-Tech Used# 🛍️ Product Catalog App
-
 ## Task
 
 A responsive web app that displays a **multi-category product catalog** using dynamic rendering based on JSON data.
