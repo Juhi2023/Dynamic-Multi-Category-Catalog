@@ -6,6 +6,7 @@ import { categoriesAccent } from '../data/categories';
 import { categories, productsList } from '../data/product_details';
 import SearchIcon from '@mui/icons-material/Search';
 import ProductCard from '../components/ProductCard';
+import { Fade } from '@mui/material';
 
 function Home() {
   const [search, setSearch] = useState('');
@@ -144,17 +145,18 @@ function Home() {
                       >
                         {filteredProducts
                           .filter((p) => p.category === cat)
-                          .map((p) => (
-                            <Box
-                              key={p.itemname}
-                              sx={{
-                                breakInside: 'avoid',
-                                mb: 2.5,
-                                display: 'inline-block',
-                              }}
-                            >
-                              <ProductCard product={p} accent={accent} />
-                            </Box>
+                          .map((p, index) => (
+                            <Fade in={true} timeout={400 + index * 100} key={p.itemname+activeCategory + search}>
+                              <Box
+                                sx={{
+                                  breakInside: 'avoid',
+                                  mb: 2.5,
+                                  display: 'inline-block',
+                                }}
+                              >
+                                <ProductCard product={p} accent={accent} />
+                              </Box>
+                            </Fade>
                           ))}
                       </Box>
                     </Box>
